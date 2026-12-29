@@ -28,3 +28,18 @@ end)
 1. 現在の入力メソッドを調べる
     * 英数モードの時はnilになってしまうので、かな入力モードを判定する
 1. 今かな入力ならば英数キーを押し、英数モードならかなキーを押す
+
+(2026/12追記)Hammerspoon2版
+----------------
+
+気付いたらHammerspoon2が出ており、スクリプト言語がjavascriptになっていましたが似たような感じで動きました
+
+``` javascript
+hs.hotkey.bind([], "`", () => {
+    if (hs.keycodes.currentMethod() == "Hiragana") {
+        hs.eventtap.keyStroke([], 0x66) // 英数キー
+    } else {
+        hs.eventtap.keyStroke([], 0x68) // かなキー
+    }
+})
+```
